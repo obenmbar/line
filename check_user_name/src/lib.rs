@@ -1,19 +1,19 @@
 pub enum AccessLevel {
-Guest,
-Normal,
-Admin
+    Guest,
+    Normal,
+    Admin,
 }
 
 pub struct User {
-pub name: String,
-pub access_level: AccessLevel,
+   pub  name: String,
+    pub access_level: AccessLevel,
 }
 
 impl User {
     pub fn new(name: String, level: AccessLevel) -> Self {
         Self {
             name,
-            access_level:level,
+            access_level: level,
         }
     }
 
@@ -21,13 +21,13 @@ impl User {
         match self.access_level {
             AccessLevel::Guest => None,
             _ => Some(&self.name)
-            
+        }
     }
 }
-}
+
 pub fn check_user_name(user: &User) -> (bool, &str) {
-     if let Some(val) = user.send_name() {
-        return (true,val);
+     match user.send_name() {
+         Some(name) => (true,name),
+         _ => (false, "ERROR: User is guest")
      }
-     return (false,"ERROR: User is guest")
 }
