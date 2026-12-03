@@ -1,1 +1,4 @@
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.00s
+    Checking scytale_decoder v0.1.0 (/home/obenmbar/line/scytale_decoder)
+error: could not compile `scytale_decoder` (lib test) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `scytale_decoder` (lib) due to 1 previous error

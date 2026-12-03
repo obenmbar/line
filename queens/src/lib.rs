@@ -6,14 +6,11 @@ pub struct ChessPosition {
 
 impl ChessPosition {
     pub fn new(rank: usize, file: usize) -> Option<Self> {
-          if rank < 8 && file < 8 {
-           Some(Self {
-                rank,
-                file,
-            }) 
-         }else {
+          if rank <8 && file < 8 {
+            Some(Self { rank, file })
+          }else {
             None
-         }
+          }
     }
 }
 
@@ -24,14 +21,11 @@ pub struct Queen {
 
 impl Queen {
     pub fn new(position: ChessPosition) -> Self {
-        
-            Self {
-                position
-            }
-         
+        Self { position }
     }
 
     pub fn can_attack(self, other: Self) -> bool {
-        self.position.rank == other.position.rank || self.position.file == other.position.file || self.position.rank.abs_diff(other.position.rank)  ==  self.position.file.abs_diff(other.position.file) 
+        self.position.rank == other.position.rank || self.position.file == other.position.file  || 
+        self.position.rank.abs_diff(other.position.rank) == self.position.file.abs_diff(other.position.file)
     }
 }
